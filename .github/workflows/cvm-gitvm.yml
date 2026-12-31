@@ -7,5 +7,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
       - name: Report runner environment
-        run: echo "CVM gitVM job started"
+        run: echo "CVM gitVM job started on Linux" > cvm-runner-info.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cvm-runner-info
+          path: cvm-runner-info.txt
+          retention-days: 7
